@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CRM Mockup - Due Today Tab</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f5f6f8;
+    color: #333;
+    font-size: 13px;
+    min-height: 100vh;
+  }
+
+  .mockup-banner {
+    background: #1e3a5f;
+    color: white;
+    padding: 10px 24px;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .mockup-banner .title { font-weight: 600; }
+  .mockup-banner .desc { font-size: 11px; opacity: 0.85; }
+
+  .scene-selector {
+    background: white;
+    padding: 14px 24px;
+    border-bottom: 1px solid #e8e8e8;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .scene-selector .label {
+    font-weight: 600;
+    margin-right: 12px;
+    color: #666;
+    font-size: 12px;
+  }
+  .scene-btn {
+    padding: 7px 14px;
+    border: 1px solid #d9d9d9;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.15s;
+    color: #666;
+  }
+  .scene-btn:hover { border-color: #e2362f; color: #e2362f; }
+  .scene-btn.active {
+    background: #e2362f;
+    color: white;
+    border-color: #e2362f;
+    font-weight: 500;
+  }
+
+  .scene-description {
+    background: #fff7f7;
+    border-left: 3px solid #e2362f;
+    padding: 12px 24px;
+    font-size: 12px;
+    color: #666;
+    line-height: 1.6;
+  }
+  .scene-description strong { display: block; margin-bottom: 4px; color: #333; font-size: 13px; }
+
+  .app-container {
+    background: white;
+    min-height: calc(100vh - 140px);
+  }
+
+  .filter-area {
+    padding: 20px 24px 0;
+    background: white;
+  }
+  .filter-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .filter-field {
+    display: flex;
+    flex-direction: column;
+  }
+  .filter-field label {
+    font-size: 12px;
+    color: #333;
+    margin-bottom: 6px;
+  }
+  .filter-field select,
+  .filter-field input {
+    padding: 6px 10px;
+    border: 1px solid #d9d9d9;
+    border-radius: 3px;
+    font-size: 12px;
+    background: white;
+    color: #666;
+    height: 30px;
+  }
+  .date-range {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .date-range input {
+    flex: 1;
+    min-width: 0;
+  }
+  .date-range .arrow { color: #999; font-size: 12px; }
+  .date-shortcuts {
+    display: flex;
+    gap: 0;
+    margin-left: 8px;
+  }
+  .date-shortcut {
+    padding: 6px 10px;
+    border: 1px solid #d9d9d9;
+    background: white;
+    font-size: 11px;
+    color: #666;
+    cursor: pointer;
+    border-right: none;
+  }
+  .date-shortcut:last-child { border-right: 1px solid #d9d9d9; }
+  .date-shortcut:hover { color: #e2362f; }
+
+  .filter-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 0 0 16px 0;
+  }
+  .btn {
+    padding: 6px 18px;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 12px;
+    height: 30px;
+  }
+  .btn-primary {
+    background: #e2362f;
+    color: white;
+    border-color: #e2362f;
+  }
+  .btn-secondary {
+    background: white;
+    color: #666;
+    border-color: #d9d9d9;
+  }
+
+  .tabs {
+    display: flex;
+    padding: 0 24px;
+    border-bottom: 1px solid #e8e8e8;
+    background: white;
+    gap: 28px;
+    align-items: center;
+  }
+  .tab {
+    padding: 12px 0;
+    cursor: pointer;
+    color: #666;
+    font-size: 13px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+    white-space: nowrap;
+    margin-bottom: -1px;
+  }
+  .tab:hover { color: #e2362f; }
+  .tab.active {
+    color: #e2362f;
+    border-bottom-color: #e2362f;
+  }
+  .tab-divider {
+    width: 1px;
+    height: 16px;
+    background: #e0e0e0;
+  }
+  .tab.new-tab {
+    position: relative;
+    color: #e2362f;
+    font-weight: 500;
+  }
+  .tab.new-tab::before {
+    content: "NEW";
+    position: absolute;
+    top: 2px;
+    right: -26px;
+    background: #e2362f;
+    color: white;
+    font-size: 8px;
+    padding: 1px 4px;
+    border-radius: 2px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .action-bar {
+    padding: 14px 24px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: white;
+  }
+  .action-btn {
+    padding: 6px 14px;
+    border: 1px solid #d9d9d9;
+    background: white;
+    border-radius: 3px;
+    font-size: 12px;
+    cursor: pointer;
+    color: #999;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .filter-btn {
+    margin-left: auto;
+    padding: 6px 14px;
+    border: 1px solid #d9d9d9;
+    background: white;
+    color: #666;
+    border-radius: 3px;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .info-banner {
+    margin: 0 24px 12px;
+    background: #fff7e6;
+    border: 1px solid #ffd591;
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #874d00;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .info-banner .icon { font-size: 14px; flex-shrink: 0; color: #fa8c16; }
+  .info-banner strong { color: #613400; }
+
+  .status-legend {
+    background: #f0f9ff;
+    border: 1px solid #bae0ff;
+    border-radius: 4px;
+    margin: 0 24px 16px;
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+  .status-legend .title {
+    font-weight: 600;
+    color: #0958d9;
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  .status-legend .items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 6px;
+    color: #555;
+  }
+  .status-legend .items > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .table-container {
+    overflow-x: auto;
+    padding: 0 24px 20px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  th {
+    background: #fafafa;
+    padding: 12px 12px;
+    text-align: left;
+    color: #666;
+    font-weight: 500;
+    font-size: 12px;
+    border-bottom: 1px solid #e8e8e8;
+    border-top: 1px solid #e8e8e8;
+    white-space: nowrap;
+  }
+  th .sort-icon {
+    color: #bbb;
+    font-size: 10px;
+    margin-left: 2px;
+  }
+  td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+    color: #333;
+  }
+  tr.ticket-row:hover { background: #fafafa; }
+  tr.ticket-row.highlight {
+    background: #fffbe6;
+    animation: fadeHighlight 2.5s ease-in-out;
+  }
+  @keyframes fadeHighlight {
+    0% { background: #fff1b8; }
+    100% { background: #fffbe6; }
+  }
+  .ticket-id {
+    color: #1890ff;
+    cursor: pointer;
+  }
+  .ticket-id:hover { text-decoration: underline; }
+  .copy-icon {
+    color: #bbb;
+    margin-left: 4px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .checkbox {
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+    accent-color: #e2362f;
+  }
+
+  .date-cell {
+    padding: 3px 8px;
+    border-radius: 2px;
+    font-size: 12px;
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .date-green {
+    background: #f6ffed;
+    color: #389e0d;
+    border: 1px solid #b7eb8f;
+  }
+  .date-yellow {
+    background: #fffbe6;
+    color: #d48806;
+    border: 1px solid #ffe58f;
+    font-weight: 500;
+  }
+  .date-red {
+    background: #fff1f0;
+    color: #cf1322;
+    border: 1px solid #ffa39e;
+    font-weight: 500;
+  }
+  .date-auto {
+    position: relative;
+    padding-right: 18px !important;
+  }
+  .date-auto::after {
+    content: "⚙";
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px;
+    opacity: 0.6;
+  }
+  .date-gray {
+    color: #bfbfbf;
+  }
+  .field-disabled {
+    color: #bfbfbf;
+    font-style: italic;
+    font-size: 11px;
+  }
+
+  .badge-container {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border-radius: 2px;
+    font-size: 11px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .badge-reply {
+    background: #e6f7ff;
+    color: #0958d9;
+    border: 1px solid #91caff;
+  }
+  .badge-failed {
+    background: #fff1f0;
+    color: #cf1322;
+    border: 1px solid #ffa39e;
+  }
+  .badge-3rd-overdue {
+    background: #fff7e6;
+    color: #d46b08;
+    border: 1px solid #ffd591;
+  }
+  .badge-customer-overdue {
+    background: #f9f0ff;
+    color: #531dab;
+    border: 1px solid #d3adf7;
+  }
+  .badge::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .status-pill {
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .status-process {
+    background: #e6f4ff;
+    color: #0958d9;
+    border: 1px solid #91caff;
+  }
+  .status-hold {
+    background: #f9f0ff;
+    color: #531dab;
+    border: 1px solid #d3adf7;
+  }
+  .status-pending {
+    background: #fff7e6;
+    color: #d46b08;
+    border: 1px solid #ffd591;
+  }
+
+  .row-action {
+    padding: 4px 10px;
+    background: #e2362f;
+    color: white;
+    border: none;
+    border-radius: 2px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .row-action:hover { background: #c02620; }
+  .row-action.secondary {
+    background: white;
+    color: #666;
+    border: 1px solid #d9d9d9;
+  }
+  .row-action.secondary:hover {
+    color: #e2362f;
+    border-color: #e2362f;
+  }
+
+  .legend-panel {
+    background: white;
+    padding: 16px 24px 24px;
+    border-top: 1px solid #f0f0f0;
+    margin: 0 24px;
+  }
+  .legend-panel h3 {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #666;
+  }
+
+  .toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #52c41a;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 4px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    font-size: 13px;
+    z-index: 1000;
+    display: none;
+  }
+  .toast.show { display: block; }
+</style>
+</head>
+<body>
+
+<div class="mockup-banner">
+  <div>
+    <span class="title">CRM Mockup</span>
+    <span class="desc" style="margin-left: 12px;">Customer Update Reminder System - "Due Today" Tab Concept</span>
+  </div>
+  <div class="desc">Interactive Prototype v1.2 (Final)</div>
+</div>
+
+<div class="scene-selector">
+  <span class="label">View Scene:</span>
+  <button class="scene-btn active" onclick="switchScene(1)">1. Default View</button>
+  <button class="scene-btn" onclick="switchScene(2)">2. Due Today Tab Active</button>
+  <button class="scene-btn" onclick="switchScene(3)">3. Customer Reply Detected</button>
+  <button class="scene-btn" onclick="switchScene(4)">4. After Agent Action</button>
+</div>
+
+<div id="scene-description" class="scene-description">
+  <strong>Scene 1: Default Ticket List View (On-process tab)</strong>
+  Regular ticket list with the new <strong>Next Customer Follow-up</strong> (auto-set by system, shown with ⚙ icon) and <strong>Next 3rd Party Follow-up</strong> columns. Note: status definitions - Pending = waiting 3rd party, On Hold = waiting customer.
+</div>
+
+<div class="app-container">
+  <div class="filter-area">
+    <div class="filter-row">
+      <div class="filter-field">
+        <label>Needs Extra Attention</label>
+        <select><option>All</option></select>
+      </div>
+      <div class="filter-field">
+        <label>Reminder Frequency</label>
+        <select><option>All</option></select>
+      </div>
+      <div class="filter-field">
+        <label>Supplemented Frequency</label>
+        <select><option>All</option></select>
+      </div>
+      <div class="filter-field">
+        <label>Third Party</label>
+        <select><option>All</option></select>
+      </div>
+      <div class="filter-field">
+        <label>Ticket Label</label>
+        <input type="text">
+      </div>
+    </div>
+    <div class="filter-row" style="grid-template-columns: 1fr 1fr;">
+      <div class="filter-field">
+        <label>Creation Time</label>
+        <div class="date-range">
+          <input type="text" value="2026-04-22 00:00:00">
+          <span class="arrow">→</span>
+          <input type="text" value="2026-04-22 23:59:59">
+          <div class="date-shortcuts">
+            <button class="date-shortcut">Today</button>
+            <button class="date-shortcut">Yesterday</button>
+            <button class="date-shortcut">Past 7 days</button>
+          </div>
+        </div>
+      </div>
+      <div class="filter-field">
+        <label>Update Time</label>
+        <div class="date-range">
+          <input type="text" placeholder="Start date">
+          <span class="arrow">→</span>
+          <input type="text" placeholder="End date">
+          <div class="date-shortcuts">
+            <button class="date-shortcut">Today</button>
+            <button class="date-shortcut">Yesterday</button>
+            <button class="date-shortcut">Past 7 days</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="filter-actions">
+      <button class="btn btn-primary">Search</button>
+      <button class="btn btn-secondary">Reset</button>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <div class="tab" onclick="switchTab(event, 'unassigned')">Unassigned (1)</div>
+    <div class="tab active" onclick="switchTab(event, 'process')">On-process (111)</div>
+    <div class="tab" onclick="switchTab(event, 'pending')">Pending (11)</div>
+    <div class="tab" onclick="switchTab(event, 'hold')">On Hold (5)</div>
+    <div class="tab" onclick="switchTab(event, 'solved')">Solved (0)</div>
+    <div class="tab" onclick="switchTab(event, 'closed')">Closed (36)</div>
+    <div class="tab" onclick="switchTab(event, 'chat')">Chat Category (957)</div>
+    <div class="tab-divider"></div>
+    <div class="tab new-tab" id="due-today-tab" onclick="switchTab(event, 'due')">Due Today <span id="due-count">(10)</span></div>
+  </div>
+
+  <div class="action-bar">
+    <button class="action-btn">☑ Assign</button>
+    <button class="action-btn">⇄ Transfer Ticket</button>
+    <button class="action-btn">+ Add to Quality Inspection</button>
+    <button class="filter-btn">▼ Filter Field</button>
+  </div>
+
+  <div id="info-banner-container"></div>
+  <div id="status-legend-container"></div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 30px;"><input type="checkbox" class="checkbox"></th>
+          <th>CS SLA <span class="sort-icon">⇅</span></th>
+          <th>Other SLA <span class="sort-icon">⇅</span></th>
+          <th>Channel</th>
+          <th>UID</th>
+          <th>Ticket ID</th>
+          <th>Ticket Source</th>
+          <th>Ticket Problem Type</th>
+          <th>Status</th>
+          <th style="background: #fff7e6; color: #d46b08;">Next Customer Follow-up</th>
+          <th style="background: #f0f9ff; color: #0958d9;">Next 3rd Party Follow-up</th>
+          <th>Flag</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="ticket-body"></tbody>
+    </table>
+  </div>
+
+  <div class="legend-panel">
+    <h3>Legend &amp; Design Notes</h3>
+    <div class="legend-grid">
+      <div class="legend-item">
+        <span class="date-cell date-green date-auto">Apr 25</span>
+        <span>Auto-set by system (gear icon) - Safe</span>
+      </div>
+      <div class="legend-item">
+        <span class="date-cell date-yellow">Apr 22</span>
+        <span>Due Today: follow-up needed today</span>
+      </div>
+      <div class="legend-item">
+        <span class="date-cell date-red">Apr 19</span>
+        <span>Overdue: follow-up is late</span>
+      </div>
+      <div class="legend-item">
+        <span class="badge badge-customer-overdue">Customer Response Overdue</span>
+        <span>Customer is late to respond (On Hold)</span>
+      </div>
+      <div class="legend-item">
+        <span class="badge badge-3rd-overdue">3rd Party Overdue</span>
+        <span>3rd party exceeded SLA (Pending)</span>
+      </div>
+      <div class="legend-item">
+        <span class="badge badge-reply">Customer Replied</span>
+        <span>Customer replied to email</span>
+      </div>
+      <div class="legend-item">
+        <span class="badge badge-failed">Auto-Email Failed</span>
+        <span>Auto-email failed to send</span>
+      </div>
+      <div class="legend-item">
+        <span class="status-pill status-process">On-process</span>
+        <span>Agent actively handling</span>
+      </div>
+      <div class="legend-item">
+        <span class="status-pill status-pending">Pending</span>
+        <span>Waiting for 3rd party</span>
+      </div>
+      <div class="legend-item">
+        <span class="status-pill status-hold">On Hold</span>
+        <span>Waiting for customer</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Action handled successfully.</div>
+
+<script>
+  // FINAL 4-FLAG SYSTEM:
+  // - customer-overdue: Customer Response Overdue (On Hold status, customer late)
+  // - 3rd-overdue: 3rd Party Overdue (Pending status, 3rd party late)
+  // - reply: Customer Replied to email
+  // - failed: Auto-Email Failed
+  //
+  // Status meaning:
+  // - On-process: Agent actively handling
+  // - Pending: Waiting for 3rd party response
+  // - On Hold: Waiting for customer response
+
+  const tickets = {
+    process: [
+      // On-process: auto-set next customer follow-up, no flag
+      { id: '23432436', uid: '114164036', channel: 'Akulaku', source: 'LiveChat-Auto Ticket', problemType: 'Merchant Online/Pesanan/Lewat Estimasi - Menunggu Pengiriman', status: 'On-process', statusClass: 'status-process', nextCust: 'Apr 25', nextCustClass: 'date-green date-auto', next3rd: '-', next3rdClass: 'date-gray', flags: [] },
+      // On-process: next customer follow-up due today (auto-set), no 3rd party yet
+      { id: '23431537', uid: '2058307303', channel: 'Akulaku', source: 'Issue Refund Ticket', problemType: 'Issue Refund Ticket New', status: 'On-process', statusClass: 'status-process', nextCust: 'Apr 22', nextCustClass: 'date-yellow date-auto', next3rd: '-', next3rdClass: 'date-gray', flags: [] },
+      // Pending: customer replied while we're waiting 3rd party
+      { id: '23431278', uid: '16987373', channel: 'Akulaku', source: 'Phone Tickets', problemType: 'Dana Cicil (Large Loan)/Collection/Keringanan/Diskon Denda-AsetKu', status: 'Pending', statusClass: 'status-pending', nextCust: 'Apr 22', nextCustClass: 'date-yellow date-auto', next3rd: 'Apr 23', next3rdClass: 'date-green', flags: ['reply'] },
+      // Pending: 3rd party overdue
+      { id: '23432462', uid: '11295816', channel: 'Akulaku', source: 'LiveChat Ticket', problemType: 'Merchant Online/Pengiriman/Pengiriman Gagal', status: 'Pending', statusClass: 'status-pending', nextCust: 'Apr 23', nextCustClass: 'date-green date-auto', next3rd: 'Apr 20', next3rdClass: 'date-red', flags: ['3rd-overdue'] },
+      // Pending: auto-email failed
+      { id: '23432457', uid: '2000934703', channel: 'Akulaku', source: 'Issue Refund Ticket', problemType: 'Issue Refund Ticket New', status: 'Pending', statusClass: 'status-pending', nextCust: 'Apr 21', nextCustClass: 'date-red date-auto', next3rd: 'Apr 25', next3rdClass: 'date-green', flags: ['failed'] },
+      // On-process: safe
+      { id: '23432437', uid: '2028603749', channel: 'Akulaku', source: 'LiveChat Ticket', problemType: 'Bugs/Pengajuan Pinjaman/Kendala Pengajuan Pinjaman', status: 'On-process', statusClass: 'status-process', nextCust: 'Apr 26', nextCustClass: 'date-green date-auto', next3rd: '-', next3rdClass: 'date-gray', flags: [] },
+      // On Hold: waiting customer document, safe
+      { id: '23431758', uid: '2055888619', channel: 'Akulaku', source: 'Phone Tickets', problemType: 'Merchant Online/Permintaan Dokumen - Foto Unboxing', status: 'On Hold', statusClass: 'status-hold', nextCust: 'Apr 24', nextCustClass: 'date-green date-auto', next3rd: 'N/A', next3rdClass: 'field-disabled', flags: [] },
+      // On Hold: customer response overdue
+      { id: '23431900', uid: '2067891234', channel: 'Akulaku', source: 'LiveChat Ticket', problemType: 'Merchant Online/Permintaan Dokumen - Video Unboxing', status: 'On Hold', statusClass: 'status-hold', nextCust: 'Apr 19', nextCustClass: 'date-red date-auto', next3rd: 'N/A', next3rdClass: 'field-disabled', flags: ['customer-overdue'] },
+    ],
+    due: [
+      // Pending + Customer Replied
+      { id: '23431278', uid: '16987373', channel: 'Akulaku', source: 'Phone Tickets', problemType: 'Dana Cicil (Large Loan)/Collection/Keringanan/Diskon Denda-AsetKu', status: 'Pending', statusClass: 'status-pending', nextCust: 'Apr 22', nextCustClass: 'date-yellow date-auto', next3rd: 'Apr 23', next3rdClass: 'date-green', flags: ['reply'] },
+      // Pending + 3rd Party Overdue
+      { id: '23432462', uid: '11295816', channel: 'Akulaku', source: 'LiveChat Ticket', problemType: 'Merchant Online/Pengiriman/Pengiriman Gagal', status: 'Pending', statusClass: 'status-pending', nextCust: 'Apr 23', nextCustClass: 'date-green date-auto', next3rd: 'Apr 20', next3rdClass: 'date-red', flags: ['3rd-overdue'] },
+      // Pending + Auto-Email Failed
+      { id: '23432457', uid: '2000934703', channel: 'Akulaku', source: 'Issue Refund Ticket', problemType: 'Issue Refund Ticket New', status: 'Pending', statusClass: 'status-pending', nextCust: 'Apr 21', nextCustClass: 'date-red date-auto', next3rd: 'Apr 25', next3rdClass: 'date-green', flags: ['failed'] },
+      // Pending + Customer Replied
+      { id: '23430125', uid: '2019872341', channel: 'Akulaku', source: 'Manual Ticket', problemType: 'PDL/Collection/Permintaan Surat Pelunasan - BNC', status: 'Pending', statusClass: 'status-pending', nextCust: 'Apr 22', nextCustClass: 'date-yellow date-auto', next3rd: 'Apr 26', next3rdClass: 'date-green', flags: ['reply'] },
+      // On Hold + Customer Response Overdue
+      { id: '23431900', uid: '2067891234', channel: 'Akulaku', source: 'LiveChat Ticket', problemType: 'Merchant Online/Permintaan Dokumen - Video Unboxing', status: 'On Hold', statusClass: 'status-hold', nextCust: 'Apr 19', nextCustClass: 'date-red date-auto', next3rd: 'N/A', next3rdClass: 'field-disabled', flags: ['customer-overdue'] },
+      // On-process + Customer Replied
+      { id: '23428441', uid: '2045123789', channel: 'Akulaku', source: 'LiveChat-Auto Ticket', problemType: 'Fraud Investigation/Unauthorized Transaction', status: 'On-process', statusClass: 'status-process', nextCust: 'Apr 22', nextCustClass: 'date-yellow date-auto', next3rd: '-', next3rdClass: 'date-gray', flags: ['reply'] },
+      // Pending + 3rd Party Overdue + Customer Replied (multiple flags)
+      { id: '23429884', uid: '2087653412', channel: 'Akulaku', source: 'LiveChat Ticket', problemType: 'Issue Refund Ticket/Dispute Transaksi', status: 'Pending', statusClass: 'status-pending', nextCust: 'Apr 22', nextCustClass: 'date-yellow date-auto', next3rd: 'Apr 19', next3rdClass: 'date-red', flags: ['3rd-overdue', 'reply'] },
+    ]
+  };
+
+  const sceneConfig = {
+    1: {
+      desc: '<strong>Scene 1: Default Ticket List View (On-process tab)</strong>Regular ticket list with the new <strong>Next Customer Follow-up</strong> (auto-set by system, shown with ⚙ icon) and <strong>Next 3rd Party Follow-up</strong> (manual by agent) columns. Notice: <strong>Pending</strong> = waiting 3rd party, <strong>On Hold</strong> = waiting customer.',
+      activeTab: 'process', data: 'process', showBanner: false, showStatusLegend: true, dueCount: 10
+    },
+    2: {
+      desc: '<strong>Scene 2: Due Today Tab Active</strong>Agent clicks "Due Today" to see all tickets needing action. Each ticket shows the flag that triggered it. Tickets remain in their original status tabs - this is a <strong>filtered view</strong>, not a new status. 4 possible flags: Customer Replied, 3rd Party Overdue, Customer Response Overdue, Auto-Email Failed.',
+      activeTab: 'due', data: 'due', showBanner: true, showStatusLegend: true, dueCount: 10
+    },
+    3: {
+      desc: '<strong>Scene 3: Customer Reply Detected</strong>A new customer reply was detected on ticket #23418777 (Pending status - we were waiting for BNC). System auto-added the "Customer Replied" flag and ticket appears at the top of Due Today (highlighted). Status remains Pending - only the flag is added.',
+      activeTab: 'due', data: 'due', showBanner: true, showNewRow: true, showStatusLegend: true, dueCount: 11
+    },
+    4: {
+      desc: '<strong>Scene 4: After Agent Handles the Reply</strong>Agent clicked "Reply &amp; Handle" on ticket #23418777. System auto-cleared the "Customer Replied" flag, updated Last Customer Update field, and reset Next Customer Follow-up to +3 days. Ticket disappeared from Due Today but still in Pending status tab.',
+      activeTab: 'due', data: 'due', showBanner: true, handled: true, showStatusLegend: true, dueCount: 9
+    }
+  };
+
+  function getBadgesHtml(flags) {
+    const badges = {
+      'reply': '<span class="badge badge-reply">Customer Replied</span>',
+      'failed': '<span class="badge badge-failed">Auto-Email Failed</span>',
+      '3rd-overdue': '<span class="badge badge-3rd-overdue">3rd Party Overdue</span>',
+      'customer-overdue': '<span class="badge badge-customer-overdue">Customer Response Overdue</span>'
+    };
+    return `<div class="badge-container">${flags.map(f => badges[f]).join('')}</div>`;
+  }
+
+  function render3rdPartyCell(t) {
+    if (t.next3rd === '-') {
+      return '<span class="date-gray">-</span>';
+    } else if (t.next3rd === 'N/A') {
+      return '<span class="field-disabled">N/A<br><span style="font-size:10px;">(waiting customer)</span></span>';
+    } else {
+      return `<span class="date-cell ${t.next3rdClass}">${t.next3rd}</span>`;
+    }
+  }
+
+  function renderTickets(dataKey, sceneNum) {
+    const tbody = document.getElementById('ticket-body');
+    let data = [...tickets[dataKey]];
+
+    if (sceneNum === 3) {
+      data.unshift({
+        id: '23418777', uid: '2098734521', channel: 'Akulaku', source: 'Manual Ticket',
+        problemType: 'PDL/Collection/Permintaan Surat Pelunasan - BNC',
+        status: 'Pending', statusClass: 'status-pending',
+        nextCust: 'Apr 24', nextCustClass: 'date-green date-auto',
+        next3rd: 'Apr 23', next3rdClass: 'date-green',
+        flags: ['reply'], isNew: true
+      });
+    }
+
+    tbody.innerHTML = data.map(t => {
+      const actionBtn = (sceneNum === 2 || sceneNum === 3)
+        ? `<button class="row-action" onclick="handleTicket('${t.id}')">Reply &amp; Handle</button>`
+        : `<button class="row-action secondary">Open</button>`;
+
+      return `
+        <tr class="ticket-row ${t.isNew ? 'highlight' : ''}">
+          <td><input type="checkbox" class="checkbox"></td>
+          <td>7</td>
+          <td></td>
+          <td>${t.channel}</td>
+          <td>${t.uid}</td>
+          <td><span class="ticket-id">${t.id}</span><span class="copy-icon">⎘</span></td>
+          <td>${t.source}</td>
+          <td style="max-width: 240px;">${t.problemType}</td>
+          <td><span class="status-pill ${t.statusClass}">${t.status}</span></td>
+          <td><span class="date-cell ${t.nextCustClass}">${t.nextCust}</span></td>
+          <td>${render3rdPartyCell(t)}</td>
+          <td>${t.flags.length ? getBadgesHtml(t.flags) : '<span class="date-gray">-</span>'}</td>
+          <td>${actionBtn}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function switchScene(sceneNum) {
+    document.querySelectorAll('.scene-btn').forEach((b, idx) => {
+      b.classList.toggle('active', idx === sceneNum - 1);
+    });
+
+    const config = sceneConfig[sceneNum];
+    document.getElementById('scene-description').innerHTML = config.desc;
+
+    document.querySelectorAll('#tabs .tab').forEach(t => t.classList.remove('active'));
+    if (config.activeTab === 'process') {
+      document.querySelectorAll('#tabs .tab')[1].classList.add('active');
+    } else if (config.activeTab === 'due') {
+      document.getElementById('due-today-tab').classList.add('active');
+    }
+
+    document.getElementById('due-count').textContent = `(${config.dueCount})`;
+
+    const bannerContainer = document.getElementById('info-banner-container');
+    if (config.showBanner) {
+      bannerContainer.innerHTML = `
+        <div class="info-banner">
+          <span class="icon">ⓘ</span>
+          <div>
+            <strong>Due Today is a filtered view, not a new status.</strong>
+            Tickets shown here remain in their original status tabs (Pending, On Hold, On-process, etc).
+            Once you take action, the ticket will automatically disappear from this view.
+          </div>
+        </div>
+      `;
+    } else {
+      bannerContainer.innerHTML = '';
+    }
+
+    const statusLegendContainer = document.getElementById('status-legend-container');
+    if (config.showStatusLegend) {
+      statusLegendContainer.innerHTML = `
+        <div class="status-legend">
+          <div class="title">ⓘ Status Definitions &amp; Auto-Email Behavior</div>
+          <div class="items">
+            <div><span class="status-pill status-process">On-process</span> Agent actively handling · <strong>Auto-email: YES</strong></div>
+            <div><span class="status-pill status-pending">Pending</span> Waiting for 3rd party · <strong>Auto-email: YES</strong></div>
+            <div><span class="status-pill status-hold">On Hold</span> Waiting for customer · <strong>Auto-email: NO</strong> (tracking only)</div>
+          </div>
+        </div>
+      `;
+    } else {
+      statusLegendContainer.innerHTML = '';
+    }
+
+    renderTickets(config.data, sceneNum);
+
+    if (sceneNum === 4) {
+      setTimeout(() => {
+        showToast('Ticket #23418777 handled. Removed from Due Today.');
+      }, 300);
+    }
+  }
+
+  function switchTab(event, tabKey) {
+    event.stopPropagation();
+    if (tabKey === 'due') {
+      switchScene(2);
+    } else if (tabKey === 'process') {
+      switchScene(1);
+    } else {
+      document.querySelectorAll('#tabs .tab').forEach(t => t.classList.remove('active'));
+      event.target.closest('.tab').classList.add('active');
+    }
+  }
+
+  function handleTicket(id) {
+    showToast(`Ticket #${id} handled. Flag cleared and removed from Due Today.`);
+    setTimeout(() => switchScene(4), 800);
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  switchScene(1);
+</script>
+
+</body>
+</html>
